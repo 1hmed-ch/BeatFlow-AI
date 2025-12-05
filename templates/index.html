@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Music Recommendation System</h1>
+            <p class="subtitle">Discover similar songs based on lyrical content</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="songInput"
+                        placeholder="Enter a song name..."
+                        autocomplete="off"
+                    >
+                    <div id="autocomplete" class="autocomplete-items"></div>
+                </div>
+
+                <div class="options">
+                    <label for="numRecommendations">Number of recommendations:</label>
+                    <select id="numRecommendations">
+                        <option value="10">10</option>
+                        <option value="20" selected>20</option>
+                        <option value="30">30</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+
+                <button id="recommendBtn" class="btn-primary">Get Recommendations</button>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Finding similar songs...</p>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;"></div>
+
+            <div id="results" class="results-section" style="display: none;">
+                <h2>Recommendations for: <span id="inputSong"></span></h2>
+                <div id="recommendationsList" class="recommendations-list"></div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="stats" id="stats">
+                <p>Loading dataset statistics...</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
